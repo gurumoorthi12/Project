@@ -1,0 +1,174 @@
+DETAILED PROJECT REPORT (DPR)
+1. Introduction
+
+Weather forecasting is inherently uncertain due to chaotic atmospheric systems, noisy measurements, and incomplete sensors. Producing only point forecasts does not provide the confidence level needed in real-world decisions.
+
+Thus, this project develops a deep learning-based uncertainty-aware forecasting model, applying:
+
+Sequence-to-sequence LSTM architecture
+
+Monte Carlo Dropout
+
+Quantile Regression Neural Network
+
+The goal is to forecast temperature for the next 12 hours using past 24 hours of multivariate weather data.
+
+2. Literature Survey
+Why LSTM?
+
+Handles long-term dependencies
+
+Works extremely well for sequential/temporal patterns
+
+Why Uncertainty Models?
+
+MC Dropout → Bayesian approximation
+
+Quantile Regression → Distribution estimation
+
+Why Multivariate Input?
+
+Weather is influenced by humidity, pressure, wind speed, etc.
+
+3. Dataset Description
+Source
+
+weather_features.csv
+
+Features include:
+
+temp
+
+feels_like
+
+humidity
+
+pressure
+
+wind_speed
+
+wind_deg
+
+rain_1h
+
+clouds_all
+
+weather_main
+
+description
+
+Dataset processed through file project.py shows successful cleaning and transformation 
+
+project
+
+.
+
+4. Data Preprocessing
+Key Steps Implemented
+
+✔ Convert timestamp to datetime
+✔ Set datetime as index and sort
+✔ Filter city: Valencia
+✔ Reindex for complete hourly timestamps
+✔ Forward-fill and backward-fill missing rows
+✔ Drop categorical fields
+✔ Scale features using MinMaxScaler
+
+All transformations are implemented inside your script. 
+
+project
+
+5. Model Architecture
+5.1 Multi-Step LSTM Forecaster
+Input → LSTM(100, return_sequences=True)
+      → Dropout(0.2)
+      → LSTM(100)
+      → Dropout(0.2)
+      → Dense(50)
+      → Dropout(0.2)
+      → Dense(predict_ahead=12)
+
+5.2 Quantile Regression Model
+
+The output is modified to:
+
+Dense(predict_ahead * 3)
+
+
+For quantiles: 0.1, 0.5, 0.9
+
+Loss = Quantile (Pinball) Loss.
+
+6. Uncertainty Quantification Approaches
+6.1 MC Dropout
+
+Run model 100 times with dropout active.
+
+Compute:
+
+Mean forecast
+
+Std deviation
+
+Generate 95% confidence intervals.
+
+6.2 Quantile Regression
+
+Directly predicts:
+
+Lower bound (q=0.1)
+
+Median (q=0.5)
+
+Upper bound (q=0.9)
+
+7. Evaluation Metrics
+Point Forecast Metrics
+
+Mean Squared Error (MSE)
+
+Root Mean Squared Error (RMSE)
+
+Mean Absolute Error (MAE)
+
+Uncertainty Metrics
+
+Prediction Interval Coverage Probability (PICP)
+
+Mean Interval Score (MIS)
+
+Pinball Loss
+
+All computed in your script. 
+
+project
+
+8. Results Summary
+
+Your script computes all evaluation metrics including:
+
+PICP for MC Dropout & Quantile Regression
+
+MIS for both models
+
+Pinball losses for QRNN
+
+Forecast accuracy using inverse-transformed values
+
+9. Conclusion
+
+This project successfully demonstrates:
+
+✔ Advanced LSTM model for weather forecasting
+✔ Handling multi-step forecasting (12-hour predictions)
+✔ Integrating two strong uncertainty quantification techniques
+✔ A complete preprocessing and training pipeline
+✔ Performance evaluation with advanced metrics
+
+This project is industry-ready and can be directly extended into:
+
+Weather APIs
+
+Energy load forecasting
+
+Disaster preparedness systems

@@ -1,0 +1,160 @@
+Project Title
+
+Probabilistic Multi-Step Weather Forecasting Using LSTM and Uncertainty Quantification Techniques
+
+1. Introduction
+
+Weather forecasting is a critical task across various industries, including agriculture, logistics, energy, and disaster preparedness. Traditional forecasting models provide point predictions, which fail to capture uncertainty—an essential component in real-world decision-making.
+This project proposes a deep learning–based probabilistic forecasting system using LSTMs with Monte Carlo Dropout and Quantile Regression to generate both predictions and uncertainty intervals.
+
+2. Problem Statement
+
+Modern weather datasets contain noise, missing values, irregular timestamps, and multiple influencing variables.
+The goal is:
+
+✔ Forecast the next 12 hours of temperature for a selected city (Valencia).
+✔ Provide uncertainty estimates using:
+
+Monte Carlo (MC) Dropout
+
+Quantile Regression (QRNN)
+
+✔ Evaluate accuracy & reliability using advanced uncertainty metrics.
+
+3. Objectives
+Primary Objectives
+
+Build a robust LSTM-based multi-step forecasting model.
+
+Incorporate uncertainty quantification using:
+
+MC Dropout
+
+Quantile Regression Neural Networks (QRNN)
+
+Evaluate results using metrics such as:
+
+RMSE, MAE, MSE
+
+Prediction Interval Coverage Probability (PICP)
+
+Mean Interval Score (MIS)
+
+Pinball Loss
+
+Secondary Objectives
+
+Handle missing timestamps using time-series reindexing.
+
+Perform normalization using MinMaxScaler.
+
+Design a systematic pipeline for preprocessing, modeling, and evaluation.
+
+4. Proposed Methodology
+Step-by-Step Workflow
+
+Dataset Loading
+
+Read the dataset containing weather-related numerical and categorical features.
+
+Filtering & Cleaning
+
+Convert timestamps.
+
+Filter the city: Valencia.
+
+Reindex to ensure continuous hourly timestamps.
+
+Handle missing values using:
+
+Forward fill
+
+Backward fill
+
+Feature Engineering
+
+Remove categorical fields:
+
+weather_description, icon, city_name, etc.
+
+Pick target variable: Temperature
+
+Scale features using MinMaxScaler.
+
+Sequence Generation
+
+Look-back window: 24 hours
+
+Prediction horizon: 12 hours
+
+Create supervised sequences.
+
+Model Architecture (LSTM)
+
+Two stacked LSTM layers
+
+Dense layers
+
+Output layer size = predict_ahead
+
+Training
+
+EarlyStopping
+
+ModelCheckpoint
+
+Train/validation/test split
+
+Monte Carlo Dropout for Uncertainty
+
+Perform multiple forward passes (num_samples = 100)
+
+Compute:
+
+Mean prediction
+
+Standard deviation
+
+Quantile Regression Model
+
+Train LSTM with quantile loss for:
+
+0.1 quantile
+
+0.5 quantile
+
+0.9 quantile
+
+Evaluation
+
+Calculate standard metrics and interval metrics.
+
+5. Hardware / Software Requirements
+Software
+Component	Description
+Python 3.x	Programming language
+TensorFlow / Keras	Deep learning framework
+NumPy, Pandas	Data preprocessing
+Matplotlib/Seaborn	Visualization
+SciPy	Statistical computation
+Scikit-learn	Data scaling and metrics
+Hardware
+Component	Minimum	Recommended
+RAM	8 GB	16 GB
+GPU	Not required	NVIDIA GPU (for faster training)
+CPU	i5	i7 or higher
+6. Expected Outcomes
+
+A working LSTM forecasting system for predicting 12-hour temperature.
+
+Uncertainty-aware forecasts with:
+
+Prediction intervals
+
+Lower, median, and upper quantiles
+
+A full evaluation comparing:
+
+Point forecasts vs. probabilistic forecasts
+
+Ready-to-deploy deep learning pipeline.
